@@ -1,0 +1,595 @@
+
+/* reset basico que aprendi no curso */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #F5F3EE;
+  font-size: 22px;
+  color: #222;
+}
+
+/* ---- header ---- */
+
+.header {
+  background-color: #1A3A6B;
+  color: white;
+  padding: 20px 30px;
+}
+
+.header h1 {
+  font-size: 28px;
+}
+
+/* ---- telas ---- */
+
+/* uso display none pra esconder e block pra mostrar */
+.tela {
+  display: none;
+}
+
+.tela.ativa {
+  display: block;
+}
+
+.conteudo {
+  max-width: 780px;
+  margin: 36px auto;
+  padding: 0 20px;
+}
+
+/* ---- card branco ---- */
+
+.caixa {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 24px;
+}
+
+.caixa h2 {
+  font-size: 30px;
+  color: #1A3A6B;
+  margin-bottom: 15px;
+}
+
+.caixa p {
+  font-size: 20px;
+  color: #555;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* ---- inputs ---- */
+
+input[type="text"] {
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 22px;
+  border: 3px solid #ccc;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-family: 'Nunito', sans-serif;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: #1A3A6B;
+}
+
+/* ---- botoes ---- */
+/* TODO: talvez separar isso em classes diferentes depois */
+
+button {
+  background-color: #1A3A6B;
+  color: white;
+  border: none;
+  padding: 16px 36px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #254d8e;
+}
+
+.btn-voltar {
+  background-color: transparent;
+  color: #1A3A6B;
+  border: 2px solid #1A3A6B;
+  font-size: 17px;
+  padding: 10px 22px;
+}
+
+.btn-voltar:hover {
+  background-color: #e8eff9;
+}
+
+.btn-cinza {
+  background-color: transparent;
+  color: #1A3A6B;
+  border: 2px solid #1A3A6B;
+}
+
+.btn-cinza:hover {
+  background-color: #e8eff9;
+}
+
+/* ---- tela de boas vindas ---- */
+
+.boas-vindas-centro {
+  text-align: center;
+}
+
+.emoji-topo {
+  font-size: 80px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* ---- meta diaria ---- */
+/* essa parte foi a mais dificil de fazer, tive que reescrever varias vezes */
+
+.caixa-meta {
+  background: white;
+  border-radius: 16px;
+  padding: 28px 36px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 28px;
+}
+
+.meta-titulo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1A3A6B;
+  margin-bottom: 6px;
+}
+
+.meta-subtitulo {
+  font-size: 16px;
+  color: #777;
+  margin-bottom: 16px;
+}
+
+/* barra de progresso */
+.barra-fundo {
+  background-color: #e8eff9;
+  border-radius: 999px;
+  height: 26px;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.barra-progresso {
+  background-color: #1A3A6B;
+  height: 100%;
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.barra-progresso.completa {
+  background-color: #1B6B3A;
+}
+
+.meta-texto {
+  font-size: 17px;
+  color: #555;
+  text-align: right;
+}
+
+.meta-completa-msg {
+  display: none;
+  background-color: #e6f4ec;
+  border: 2px solid #1B6B3A;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1B6B3A;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* ---- menu de jogos ---- */
+
+.saudacao {
+  font-size: 26px;
+  color: #1A3A6B;
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* tentei fazer tipo cards lado a lado */
+.lista-jogos {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.card-jogo {
+  flex: 1;
+  min-width: 200px;
+  background-color: #e8eff9;
+  border: 2px solid #1A3A6B;
+  border-radius: 16px;
+  padding: 26px 16px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.card-jogo:hover {
+  background-color: #d0dff5;
+}
+
+/* bolinha verde quando ja jogou hoje */
+.card-jogo .feito-hoje {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background-color: #1B6B3A;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.card-jogo.jogado-hoje {
+  border-color: #1B6B3A;
+  background-color: #f0f9f4;
+}
+
+.card-jogo.jogado-hoje .feito-hoje {
+  display: inline-block;
+}
+
+.card-jogo .icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.card-jogo h3 {
+  font-size: 19px;
+  color: #1A3A6B;
+  margin-bottom: 5px;
+}
+
+.card-jogo span {
+  font-size: 15px;
+  color: #555;
+}
+
+/* ---- barra do jogo (titulo + botao voltar) ---- */
+
+.barra-jogo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.barra-jogo h2 {
+  font-size: 26px;
+  color: #1A3A6B;
+  margin: 0;
+}
+
+/* ---- caixinha de instrucao ---- */
+
+.instrucao {
+  background-color: #e8eff9;
+  border-left: 5px solid #1A3A6B;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 19px;
+  color: #333;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+/* ---- feedback de acerto/erro ---- */
+
+.feedback {
+  display: none;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.feedback.certo {
+  display: block;
+  background-color: #e6f4ec;
+  color: #1B6B3A;
+  border: 2px solid #1B6B3A;
+}
+
+.feedback.errado {
+  display: block;
+  background-color: #fae8e8;
+  color: #8B1A1A;
+  border: 2px solid #8B1A1A;
+}
+
+/* ---- botoes de acao (proxima rodada etc) ---- */
+.acoes {
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* ---- jogo 1 - memoria ---- */
+
+.emojis-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+.emoji-btn {
+  font-size: 50px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background-color: #e8eff9;
+  border: 3px solid #1A3A6B;
+  cursor: pointer;
+}
+
+.emoji-btn.marcado {
+  background-color: #1A3A6B;
+}
+
+.relogio {
+  font-size: 42px;
+  font-weight: 800;
+  color: #1A3A6B;
+  text-align: center;
+  margin: 10px 0;
+}
+
+/* ---- jogo 2 - palavra ---- */
+
+.palavra-display {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.letra {
+  width: 68px;
+  height: 76px;
+  border: 3px solid #1A3A6B;
+  border-radius: 12px;
+  font-size: 34px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1A3A6B;
+  background-color: #e8eff9;
+}
+
+.letra.faltando {
+  border-style: dashed;
+  background: white;
+  color: #aaa;
+}
+
+.opcoes-letras {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.btn-letra {
+  width: 76px;
+  height: 76px;
+  font-size: 30px;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- jogo 3 - diferente ---- */
+
+.grade-4x4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.celula {
+  aspect-ratio: 1;
+  font-size: 36px;
+  background-color: #e8eff9;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.celula:hover {
+  border-color: #1A3A6B;
+  background-color: #d0dff5;
+}
+
+.celula.acertei {
+  background-color: #e6f4ec;
+  border-color: #1B6B3A;
+}
+
+.celula.errei {
+  background-color: #fae8e8;
+  border-color: #8B1A1A;
+}
+
+/* ---- jogo 4 - conta certa ---- */
+
+.conta-display {
+  font-size: 52px;
+  font-weight: 800;
+  color: #1A3A6B;
+  text-align: center;
+  margin: 28px 0;
+  letter-spacing: 4px;
+}
+
+.opcoes-conta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.btn-conta {
+  font-size: 26px;
+  font-weight: 800;
+  padding: 18px 36px;
+  border-radius: 14px;
+  min-width: 100px;
+}
+
+/* ---- jogo 5 - ordem de cores ---- */
+
+.grade-cores {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.bolinha-cor {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.bolinha-cor:hover {
+  border-color: #1A3A6B;
+  transform: scale(1.08);
+}
+
+.bolinha-cor.marcada {
+  border-color: white;
+  outline: 3px solid #1A3A6B;
+}
+
+.bolinha-cor.desativada {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* ---- jogo 6 - labirinto ---- */
+
+.area-labirinto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+  gap: 18px;
+}
+
+/* o canvas do labirinto */
+#canvas-labirinto {
+  border: 4px solid #1A3A6B;
+  border-radius: 12px;
+  /* tamanho definido pelo js */
+  touch-action: none;
+}
+
+/* botoes de direcao tipo cruciforme */
+.controles-labirinto {
+  display: grid;
+  grid-template-areas:
+    ". cima ."
+    "esq . dir"
+    ". baixo .";
+  gap: 8px;
+}
+
+.btn-direcao {
+  width: 70px;
+  height: 70px;
+  font-size: 28px;
+  border-radius: 14px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-dir-cima   { grid-area: cima; }
+.btn-dir-baixo  { grid-area: baixo; }
+.btn-dir-esq    { grid-area: esq; }
+.btn-dir-dir    { grid-area: dir; }
+
+.info-labirinto {
+  font-size: 17px;
+  color: #777;
+  text-align: center;
+}
+
+.contador-labirinto {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1A3A6B;
+  background-color: #e8eff9;
+  padding: 8px 22px;
+  border-radius: 999px;
+}
+
+/* ---- rodape ---- */
+
+.rodape {
+  background: white;
+  border-top: 1px solid #ddd;
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.rodape span {
+  font-size: 17px;
+  color: #777;
+}
+
