@@ -159,7 +159,29 @@ function atualizarVisualMeta() {
 // funcoes de tela
 // ==========================
 
-function mostrarTela(id) {
+// nome de cada tela na barra de endereco (ex: site.com/#menu)
+var rotas = {
+  'tela-bemvindo': 'inicio',
+  'tela-menu': 'menu',
+  'tela-jogo1': 'memoria',
+  'tela-jogo2': 'palavra',
+  'tela-jogo3': 'diferente',
+  'tela-jogo4': 'conta',
+  'tela-jogo5': 'cores',
+  'tela-jogo6': 'labirinto'
+}
+
+// guarda os timers dos jogos 1 e 5 pra poder cancelar ao sair da tela
+var timerJ1 = null
+var timerJ5 = null
+
+// modo: vazio = cria uma "pagina nova" no historico
+//       'substituir' = troca a pagina atual do historico (nao cria nova)
+function mostrarTela(id, modo) {
+  // cancela contagens dos jogos se ainda estiverem rodando
+  clearInterval(timerJ1)
+  clearInterval(timerJ5)
+
   // esconde todas as telas
   var telas = document.querySelectorAll('.tela')
   for (var i = 0; i < telas.length; i++) {
@@ -169,7 +191,56 @@ function mostrarTela(id) {
   document.getElementById(id).classList.add('ativa')
   // rola pro topo
   window.scrollTo(0, 0)
+
+  // historico do navegador (pra o botao voltar funcionar)
+  var estadoAtual = history.state ? history.state.tela : null
+  if (modo == 'substituir') {
+    history.replaceState({ tela: id }, '', '#' + rotas[id])
+  } else if (estadoAtual != id) {
+    history.pushState({ tela: id }, '', '#' + rotas[id])
+  }
 }
+
+// botao "Voltar ao Menu" dos jogos: usa o mesmo caminho do botao voltar do navegador
+function voltarAoMenu() {
+  if (history.state && history.state.tela != 'tela-menu' && history.state.tela != 'tela-bemvindo') {
+    history.back()
+  } else {
+    irParaMenu()
+  }
+}
+
+// quando o usuario clica em voltar/avancar no navegador
+window.addEventListener('popstate', function(e) {
+  var tela = e.state ? e.state.tela : null
+
+  // se nao sabe pra onde ir, decide pelo nome salvo
+  if (tela == null) {
+    tela = (nomeUsuario != '') ? 'tela-menu' : 'tela-bemvindo'
+  }
+
+  // quem ja tem nome nao volta pra tela de boas vindas
+  if (tela == 'tela-bemvindo' && nomeUsuario != '') {
+    tela = 'tela-menu'
+    history.replaceState({ tela: tela }, '', '#' + rotas[tela])
+  }
+
+  // quem nao tem nome nao entra no menu nem nos jogos
+  if (tela != 'tela-bemvindo' && nomeUsuario == '') {
+    tela = 'tela-bemvindo'
+    history.replaceState({ tela: tela }, '', '#' + rotas[tela])
+  }
+
+  // abre a tela (os jogos reiniciam do zero)
+  if (tela == 'tela-menu') irParaMenu()
+  else if (tela == 'tela-jogo1') abrirJogo1()
+  else if (tela == 'tela-jogo2') abrirJogo2()
+  else if (tela == 'tela-jogo3') abrirJogo3()
+  else if (tela == 'tela-jogo4') abrirJogo4()
+  else if (tela == 'tela-jogo5') abrirJogo5()
+  else if (tela == 'tela-jogo6') abrirJogo6()
+  else mostrarTela('tela-bemvindo')
+})
 
 function mostrarFeedback(idFeedback, tipo) {
   var el = document.getElementById(idFeedback)
@@ -196,10 +267,10 @@ function salvarNome() {
 
   nomeUsuario = nome
   localStorage.setItem('nome', nome)
-  irParaMenu()
+  irParaMenu('substituir')
 }
 
-function irParaMenu() {
+function irParaMenu(modo) {
   var hora = new Date().getHours()
   var saudacao = 'Boa noite'
   if (hora >= 5 && hora < 12) {
@@ -213,7 +284,7 @@ function irParaMenu() {
   carregarMetaDiaria()
   atualizarVisualMeta()
 
-  mostrarTela('tela-menu')
+  mostrarTela('tela-menu', modo)
 }
 
 function trocarUsuario() {
@@ -221,7 +292,7 @@ function trocarUsuario() {
   if (confirmar) {
     localStorage.removeItem('nome')
     nomeUsuario = ''
-    mostrarTela('tela-bemvindo')
+    mostrarTela('tela-bemvindo', 'substituir')
   }
 }
 
@@ -230,7 +301,9 @@ window.onload = function() {
   var nomeSalvo = localStorage.getItem('nome')
   if (nomeSalvo != null) {
     nomeUsuario = nomeSalvo
-    irParaMenu()
+    irParaMenu('substituir')
+  } else {
+    mostrarTela('tela-bemvindo', 'substituir')
   }
 
   document.getElementById('campo-nome').addEventListener('keydown', function(e) {
@@ -271,11 +344,11 @@ function abrirJogo1() {
   }
 
   var segundos = 4
-  var intervalo = setInterval(function() {
+  timerJ1 = setInterval(function() {
     document.getElementById('relogio-j1').innerText = '⏱ ' + segundos + 's'
     segundos--
     if (segundos < 0) {
-      clearInterval(intervalo)
+      clearInterval(timerJ1)
       document.getElementById('relogio-j1').innerText = ''
       esconderEMostrarOpcoesJ1()
     }
@@ -607,11 +680,11 @@ function abrirJogo5() {
 
   // depois de 4 segundos esconde e embaralha
   var segundos = 4
-  var intervalo = setInterval(function() {
+  timerJ5 = setInterval(function() {
     document.getElementById('relogio-j5').innerText = '⏱ ' + segundos + 's'
     segundos--
     if (segundos < 0) {
-      clearInterval(intervalo)
+      clearInterval(timerJ5)
       document.getElementById('relogio-j5').innerText = ''
       mostrarOpcoesJ5()
     }
